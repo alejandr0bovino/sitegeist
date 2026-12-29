@@ -1,6 +1,8 @@
 'use client'
 
 import { FormEvent, useState } from 'react'
+import Link from "next/link";
+import LogoAIcon from '@/public/logoa'
 import { ArrowUpRight, Check, Globe2, Loader2, Search, ShieldCheck, Sparkles } from 'lucide-react'
 
 interface SiteData {
@@ -52,36 +54,105 @@ export default function Page() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_10%,rgba(175,215,188,0.42),transparent_30%),radial-gradient(circle_at_8%_45%,rgba(232,218,178,0.32),transparent_25%)]" />
       <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col px-5 sm:px-8">
         <header className="flex items-center justify-between py-6">
-          <a href="/" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight" aria-label="Sitecheck home">
-            <span className="flex size-8 items-center justify-center rounded-xl bg-[#173b2a] text-[#d8f4df]"><Globe2 className="size-4" /></span>
+          <a
+            href="/"
+            className="flex items-center gap-2.5 text-sm font-semibold tracking-tight"
+            aria-label="Sitecheck home"
+          >
+            <span className="flex size-8 items-center justify-center rounded-xl bg-[#173b2a] text-[#d8f4df]">
+              <Globe2 className="size-4" />
+            </span>
             sitecheck<span className="text-[#789683]">/</span>
           </a>
-          <div className="hidden items-center gap-2 text-xs text-[#6c7d71] sm:flex"><ShieldCheck className="size-4" /> Safe, read-only inspection</div>
+          <div className="hidden items-center gap-2 text-xs text-[#6c7d71] sm:flex">
+            <ShieldCheck className="size-4" /> Safe, read-only inspection
+          </div>
         </header>
 
         <section className="flex flex-1 flex-col items-center pt-16 text-center sm:pt-24">
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#cbdccf] bg-white/65 px-3.5 py-1.5 text-xs font-medium text-[#50705c] shadow-sm">
             <Sparkles className="size-3.5" /> Make sense of any website
           </div>
-          <h1 className="max-w-3xl text-balance text-5xl font-medium leading-[0.98] tracking-[-0.055em] sm:text-7xl">What&apos;s behind the link?</h1>
-          <p className="mt-6 max-w-xl text-pretty text-base leading-7 text-[#65766b] sm:text-lg">Paste a website address and get a quick, useful read on what it is, who it&apos;s for, and how it&apos;s built.</p>
+          <h1 className="max-w-3xl text-balance text-5xl font-medium leading-[0.98] tracking-[-0.055em] sm:text-7xl">
+            What&apos;s behind the link?
+          </h1>
+          <p className="mt-6 max-w-xl text-pretty text-base leading-7 text-[#65766b] sm:text-lg">
+            Paste a website address and get a quick, useful read on what it is,
+            who it&apos;s for, and how it&apos;s built.
+          </p>
 
           <form onSubmit={inspectSite} className="mt-10 w-full max-w-2xl">
-            <label htmlFor="website-url" className="sr-only">Website address</label>
+            <label htmlFor="website-url" className="sr-only">
+              Website address
+            </label>
             <div className="flex flex-col gap-2 rounded-2xl border border-[#cbd8cd] bg-white p-2 shadow-[0_14px_40px_rgba(41,76,55,0.10)] sm:flex-row">
-              <div className="flex min-w-0 flex-1 items-center gap-3 px-3"><Search className="size-5 shrink-0 text-[#91a79a]" /><input id="website-url" type="url" required value={url} onChange={(event) => setUrl(event.target.value)} placeholder="https://example.com" className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-[#a0aea4]" /></div>
-              <button type="submit" disabled={loading} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#173b2a] px-5 text-sm font-semibold text-white transition hover:bg-[#24543b] disabled:cursor-wait disabled:opacity-70">{loading ? <Loader2 className="size-4 animate-spin" /> : <ArrowUpRight className="size-4" />}{loading ? 'Reading site...' : 'Inspect website'}</button>
+              <div className="flex min-w-0 flex-1 items-center gap-3 px-3">
+                <Search className="size-5 shrink-0 text-[#91a79a]" />
+                <input
+                  id="website-url"
+                  type="url"
+                  required
+                  value={url}
+                  onChange={(event) => setUrl(event.target.value)}
+                  placeholder="https://example.com"
+                  className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-[#a0aea4]"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#173b2a] px-5 text-sm font-semibold text-white transition hover:bg-[#24543b] disabled:cursor-wait disabled:opacity-70"
+              >
+                {loading ? (
+                  <Loader2 className="size-4 animate-spin" />
+                ) : (
+                  <ArrowUpRight className="size-4" />
+                )}
+                {loading ? "Reading site..." : "Inspect website"}
+              </button>
             </div>
-            <div className="mt-3 flex flex-wrap justify-center gap-2 text-xs text-[#799082]"><span className="mr-1">Try</span>{examples.map((example) => <button key={example} type="button" onClick={() => setUrl(`https://${example}`)} className="rounded-full border border-[#d5e0d7] bg-white/50 px-2.5 py-1 transition hover:border-[#9ab8a2] hover:text-[#315c41]">{example}</button>)}</div>
+            <div className="mt-3 flex flex-wrap justify-center gap-2 text-xs text-[#799082]">
+              <span className="mr-1">Try</span>
+              {examples.map((example) => (
+                <button
+                  key={example}
+                  type="button"
+                  onClick={() => setUrl(`https://${example}`)}
+                  className="rounded-full border border-[#d5e0d7] bg-white/50 px-2.5 py-1 transition hover:border-[#9ab8a2] hover:text-[#315c41]"
+                >
+                  {example}
+                </button>
+              ))}
+            </div>
           </form>
 
-          {error && <div role="alert" className="mt-8 rounded-xl border border-[#e8caca] bg-[#fff7f7] px-4 py-3 text-sm text-[#9b4f4f]">{error}</div>}
+          {error && (
+            <div
+              role="alert"
+              className="mt-8 rounded-xl border border-[#e8caca] bg-[#fff7f7] px-4 py-3 text-sm text-[#9b4f4f]"
+            >
+              {error}
+            </div>
+          )}
           {site && <ResultCard site={site} />}
         </section>
-        <footer className="flex justify-between border-t border-[#dce5dd] py-5 text-xs text-[#8a9a90]"><span>Built for curious clicks.</span><span>Headers + page metadata</span></footer>
+        {/* <footer className="flex justify-between border-t border-[#dce5dd] py-5 text-xs text-[#8a9a90]"> */}
+        <footer className="flex justify-between border-t border-[#dce5dd] py-5 text-xs">
+          <span>Built for curious clicks.</span>
+          <span>Headers + page metadata</span>
+
+          <Link
+            href="https://alejandro.uy/"
+            target="_blank"
+            className="flex items-center"
+          >
+            <LogoAIcon />
+            alejandro.uy
+          </Link>
+        </footer>
       </div>
     </main>
-  )
+  );
 }
 
 function ResultCard({ site }: { site: SiteData }) {
