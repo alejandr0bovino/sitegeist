@@ -141,14 +141,27 @@ export default function Page() {
           <span>Built for curious clicks.</span>
           <span>Headers + page metadata</span>
 
-          <Link
-            href="https://alejandro.uy/"
-            target="_blank"
-            className="flex items-center"
-          >
-            <LogoAIcon />
-            alejandro.uy
-          </Link>
+          <span className="flex items-center justify-between gap-3">
+            <span className="-mr-2">Made with</span>
+            <Link
+              href="https://v0.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center"
+            >
+              v0.app
+            </Link>
+
+            <Link
+              href="https://alejandro.uy/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center"
+            >
+              <LogoAIcon />
+              alejandro.uy
+            </Link>
+          </span>
         </footer>
       </div>
     </main>
