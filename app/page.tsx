@@ -137,21 +137,22 @@ export default function Page() {
           {site && <ResultCard site={site} />}
         </section>
         {/* <footer className="flex justify-between border-t border-[#dce5dd] py-5 text-xs text-[#8a9a90]"> */}
-        <footer className="flex justify-between border-t border-[#dce5dd] py-5 text-xs">
+        <footer className="flex justify-between items-baseline border-t border-[#dce5dd] py-5 text-xs">
           <span>Built for curious clicks.</span>
           <span>Headers + page metadata</span>
 
-          <span className="flex items-center justify-between gap-3">
-            <span className="-mr-2">Made with</span>
+          <span className="flex items-center justify-between gap-1">
+            {/* <span className="-mr-2">Made with</span> */}
+            <span className="">Made with</span>
             <Link
               href="https://v0.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center"
+              // className="flex items-center"
             >
               v0.app
             </Link>
-
+            · from
             <Link
               href="https://alejandro.uy/"
               target="_blank"
